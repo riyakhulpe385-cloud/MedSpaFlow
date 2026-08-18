@@ -1,0 +1,264 @@
+{
+  "project_name": "MedSpaFlow",
+  "tagline": "AI-Powered Lead Capture & Booking Automation",
+  "overview": {
+    "description": "An AI-assisted automation system for med-spa lead capture, qualification, appointment booking, follow-up, and business analytics.",
+    "core_principle": "Use AI for natural-language conversation and lead understanding, while deterministic workflows handle data capture, booking, notifications, follow-up, and tracking."
+  },
+  "business_problem": {
+    "statement": "Med-spas can lose potential customers when website inquiries are answered slowly, lead information is captured inconsistently, or prospects do not complete the booking process.",
+    "pain_points": [
+      "Leads can arrive outside business hours",
+      "Manual lead capture creates inconsistent records",
+      "Prospects may abandon conversations before booking",
+      "Appointment follow-up can require repetitive manual work",
+      "Management may lack visibility into lead and booking conversion"
+    ]
+  },
+  "target_users": [
+    {
+      "role": "Med-spa Owner/Manager",
+      "need": "Capture more qualified leads and understand conversion performance"
+    },
+    {
+      "role": "Front Desk/Staff",
+      "need": "Receive organized lead and booking information"
+    },
+    {
+      "role": "Prospective Client",
+      "need": "Get quick answers and an easy path to consultation booking"
+    }
+  ],
+  "core_workflow": [
+    "Website visitor starts conversation",
+    "AI assistant identifies treatment interest and answers basic informational questions",
+    "System captures required contact information",
+    "System captures preferred appointment time and treatment interest",
+    "Booking workflow sends the user to the configured booking system",
+    "Lead data is stored in the configured CRM or spreadsheet",
+    "Confirmation communication is triggered",
+    "Non-booking leads can enter an optional nurture sequence",
+    "Analytics track conversations, booking conversion, drop-offs, and treatment interest"
+  ],
+  "chatbot": {
+    "name": "MedSpa Lead Capture & Booking Assistant",
+    "trigger": "website_widget",
+    "primary_goal": "Convert qualified website visitors into consultation leads or bookings",
+    "conversation_stages": [
+      "Greeting and intent detection",
+      "Treatment information",
+      "Pricing or FAQ response",
+      "Contact information capture",
+      "Appointment preference",
+      "Treatment interest",
+      "Booking handoff",
+      "Confirmation",
+      "Optional nurture path"
+    ],
+    "lead_fields": [
+      "first_name",
+      "phone_number",
+      "email",
+      "time_preference",
+      "treatment_type",
+      "conversation_path",
+      "timestamp",
+      "lead_status"
+    ],
+    "guardrails": [
+      "Do not diagnose medical conditions",
+      "Do not provide individualized medical advice",
+      "Do not guarantee treatment outcomes",
+      "Escalate medical or safety questions to qualified staff",
+      "Use configurable business information rather than hardcoded claims"
+    ]
+  },
+  "automation": {
+    "orchestration": "n8n",
+    "workflows": [
+      {
+        "name": "Lead Capture",
+        "trigger": "chat_completed/webhook",
+        "steps": [
+          "Validate payload",
+          "Normalize lead data",
+          "Store lead",
+          "Assign lead status",
+          "Record conversation path"
+        ]
+      },
+      {
+        "name": "Booking",
+        "trigger": "qualified lead requests booking",
+        "steps": [
+          "Collect booking details",
+          "Send to configured booking platform",
+          "Record booking status",
+          "Send confirmation"
+        ]
+      },
+      {
+        "name": "Nurture",
+        "trigger": "eligible non-booking lead opts in",
+        "steps": [
+          "Store consent and email",
+          "Send educational follow-up",
+          "Send optional social-proof content",
+          "Send configured offer",
+          "Send final booking reminder"
+        ]
+      },
+      {
+        "name": "Analytics",
+        "trigger": "lead/booking events",
+        "steps": [
+          "Record event",
+          "Update metrics",
+          "Track conversion funnel",
+          "Track drop-off points"
+        ]
+      }
+    ]
+  },
+  "integrations": {
+    "website_chat": "Website chat widget or webhook-compatible chat interface",
+    "automation": "n8n",
+    "lead_storage": "Google Sheets or configurable CRM",
+    "booking": "Calendly or another configurable booking platform",
+    "email": "Configurable transactional email provider",
+    "analytics": "Event/lead dataset suitable for dashboarding"
+  },
+  "configuration": {
+    "business_name": "[MEDSPA_NAME]",
+    "website": "[MEDSPA_WEBSITE]",
+    "phone": "[MEDSPA_PHONE]",
+    "booking_url": "[BOOKING_URL]",
+    "sender_email": "[SENDER_EMAIL]",
+    "social_handle": "[SOCIAL_HANDLE]",
+    "treatment_catalog": "Configurable",
+    "pricing": "Configurable",
+    "promotions": "Configurable",
+    "business_hours": "Configurable"
+  },
+  "analytics": {
+    "metrics": [
+      "total_conversations",
+      "qualified_leads",
+      "booking_conversion_rate",
+      "lead_to_booking_rate",
+      "conversation_drop_off_rate",
+      "most_selected_treatments",
+      "preferred_time_slots",
+      "nurture_opt_in_rate",
+      "nurture_booking_conversion"
+    ],
+    "funnel": [
+      "conversation_started",
+      "lead_information_captured",
+      "qualified",
+      "booking_requested",
+      "booking_completed",
+      "nurture_opted_in"
+    ]
+  },
+  "data_model": {
+    "lead": [
+      "lead_id",
+      "timestamp",
+      "first_name",
+      "phone_number",
+      "email",
+      "treatment_type",
+      "time_preference",
+      "lead_status",
+      "conversation_path"
+    ],
+    "events": [
+      "event_id",
+      "lead_id",
+      "event_type",
+      "timestamp",
+      "metadata"
+    ],
+    "booking": [
+      "booking_id",
+      "lead_id",
+      "booking_status",
+      "appointment_time",
+      "created_at"
+    ]
+  },
+  "security_and_privacy": [
+    "Store API credentials in environment variables",
+    "Never commit secrets to GitHub",
+    "Collect only necessary lead information",
+    "Use configurable consent for marketing nurture",
+    "Protect access to lead data",
+    "Do not use real customer data in the public portfolio repository"
+  ],
+  "github_structure": {
+    "root": "MedSpaFlow/",
+    "folders": {
+      "chatbot/": "Conversation flow and assistant configuration",
+      "n8n/": "Automation workflow exports and workflow documentation",
+      "data/": "Sample or synthetic data only",
+      "docs/": "Architecture and setup documentation",
+      "tests/": "Workflow and validation test cases",
+      "screenshots/": "Project screenshots and demo visuals"
+    },
+    "files": [
+      "README.md",
+      "medspaflow_project.json",
+      ".gitignore"
+    ]
+  },
+  "mvp": {
+    "must_have": [
+      "Website/chat trigger",
+      "Lead capture flow",
+      "Treatment-interest capture",
+      "Appointment preference capture",
+      "n8n lead-processing workflow",
+      "Lead storage",
+      "Booking handoff",
+      "Confirmation workflow",
+      "Basic funnel analytics"
+    ],
+    "nice_to_have": [
+      "Email nurture sequence",
+      "Advanced lead scoring",
+      "Dashboard",
+      "Automated reminders",
+      "CRM integration"
+    ],
+    "do_not_build": [
+      "Medical diagnosis system",
+      "Automated medical treatment recommendations",
+      "Custom LLM",
+      "Multi-agent architecture",
+      "Complex SaaS authentication",
+      "Unnecessary real-time infrastructure"
+    ]
+  },
+  "testing": {
+    "scenarios": [
+      "Visitor asks about a treatment and books",
+      "Visitor asks about another treatment",
+      "Visitor provides invalid email",
+      "Visitor abandons before contact capture",
+      "Qualified visitor requests booking",
+      "Booking fails and fallback is triggered",
+      "Non-booking visitor opts into nurture",
+      "Medical/safety question is escalated"
+    ]
+  },
+  "future_scope": [
+    "CRM integration",
+    "Lead scoring",
+    "Automated reminders",
+    "Conversion dashboard",
+    "A/B testing of conversation flows",
+    "Multi-location support",
+    "Appointment rescheduling workflow"
+  ]
+}
