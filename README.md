@@ -6,6 +6,14 @@ MedSpaFlow is an AI-assisted automation system designed to help med-spas capture
 
 The system combines **AI conversation + workflow automation + business analytics** rather than treating the chatbot as the entire solution.
 
+## Project Status
+
+Independent solution design and workflow architecture project.
+
+The repository currently contains a structured project specification, proposed automation workflows, integration requirements, data models and conversion funnel design.
+
+Live integrations, workflow execution and production deployment have not yet been implemented.
+
 ## 🎯 Problem
 
 Med-spas can lose potential customers when:
@@ -42,7 +50,7 @@ Optional Nurture
 Conversion Analytics
 ```
 
-## ✨ Core Features
+## ✨ Proposed Features
 
 - AI-assisted website lead capture
 - Treatment-interest qualification
@@ -117,7 +125,7 @@ Key metrics include:
 - Nurture opt-in
 - Nurture-to-booking conversion
 
-## 🛠️ Technology Stack
+## 🛠️ Proposed Technology Stack
 
 - n8n — workflow automation
 - AI/LLM — conversational interaction
